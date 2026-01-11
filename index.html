@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎃 Halloween Flashcard - Learn English Verbs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Page 1: Home -->
+        <section id="homePage" class="page active">
+            <div class="home-content">
+                <div class="home-header">
+                    <h1 class="main-title">🎃 Welcome To Halloween Flashcard 🎃</h1>
+                    <h2 class="subtitle">Learn English Verbs Spookily</h2>
+                    <p class="description">
+                        Master English verbs in a fun and spooky way! Learn, practice, and test your knowledge 
+                        with our Halloween-themed flashcards. Perfect for students who want to learn while having fun!
+                    </p>
+                </div>
+                <div class="home-buttons">
+                    <button class="btn btn-primary btn-large" onclick="playSound(); navigateTo('menuPage')">
+                        👻 Start Learning
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="playSound(); navigateTo('settingPage')">
+                        ⚙️ Settings
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 2: Menu -->
+        <section id="menuPage" class="page">
+            <div class="menu-content">
+                <h2 class="page-title">🎃 Main Menu 🎃</h2>
+                <p class="page-subtitle">Choose what you want to do</p>
+                
+                <div class="menu-cards">
+                    <div class="menu-card" onclick="playSound(); navigateTo('addPage')">
+                        <div class="menu-icon">➕</div>
+                        <h3>Add Flashcard</h3>
+                        <p>Create new verb flashcard</p>
+                    </div>
+                    
+                    <div class="menu-card" onclick="playSound(); navigateTo('flashcardPage')">
+                        <div class="menu-icon">🎴</div>
+                        <h3>Flashcard</h3>
+                        <p>Learn English verbs</p>
+                    </div>
+                    
+                    <div class="menu-card" onclick="playSound(); navigateTo('deletePage')">
+                        <div class="menu-icon">🗑️</div>
+                        <h3>Delete Flashcard</h3>
+                        <p>Remove flashcard</p>
+                    </div>
+                </div>
+                
+                <button class="btn btn-back" onclick="playSound(); navigateTo('homePage')">
+                    ← Back to Home
+                </button>
+            </div>
+        </section>
+
+        <!-- Page 3: Delete Flashcard -->
+        <section id="deletePage" class="page">
+            <div class="delete-content">
+                <h2 class="page-title">🗑️ Delete Flashcard 🗑️</h2>
+                
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" 
+                           placeholder="Search verb in English or Indonesian..." 
+                           onkeyup="searchFlashcard()">
+                    <span class="search-icon">🔍</span>
+                </div>
+                
+                <div id="searchResults" class="search-results">
+                    <p class="info-text">Type to search for flashcards...</p>
+                </div>
+            </div>
+            
+            <button class="btn btn-back" onclick="playSound(); navigateTo('menuPage')">
+                ← Back to Menu
+            </button>
+        </section>
+
+        <!-- Page 4: Add Flashcard -->
+        <section id="addPage" class="page">
+            <div class="add-content">
+                <h2 class="page-title">➕ Add New Flashcard ➕</h2>
+                
+                <form id="addForm" class="add-form" onsubmit="addNewFlashcard(event)">
+                    <div class="form-group">
+                        <label for="englishVerb">English Verb:</label>
+                        <input type="text" id="englishVerb" name="englishVerb" 
+                               required maxlength="70" placeholder="e.g., Walk, Run, Jump">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="indonesianTranslation">Indonesian Translation:</label>
+                        <input type="text" id="indonesianTranslation" name="indonesianTranslation" 
+                               required maxlength="70" placeholder="e.g., Jalan, Lari, Lompat">
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="playSound(); cancelAdd()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Create
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="preview-section">
+                    <h3>Preview:</h3>
+                    <div class="preview-card" id="previewCard">
+                        <div class="card-mini">
+                            <div class="card-front-mini">
+                                <div class="card-text" id="previewEnglish">Walk</div>
+                                <div class="card-hint">click for meaning</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-back" onclick="playSound(); navigateTo('menuPage')">
+                    ← Back to Menu
+                </button>
+            </div>
+        </section>
+
+        <!-- Page 5: Flashcard Learning -->
+        <section id="flashcardPage" class="page">
+            <div class="flashcard-content">
+                <h2 class="page-title">🎴 Learn English Verbs 🎴</h2>
+                <p class="page-subtitle" id="questionText">What is the meaning of this verb?</p>
+                
+                <div class="flashcard-container">
+                    <div class="card-display" id="cardDisplay">
+                        <div class="learning-card" id="learningCard" onclick="flipLearningCard()">
+                            <div class="card-face card-front">
+                                <div class="card-icons">🎃 👻</div>
+                                <div class="card-text" id="cardQuestion">Loading...</div>
+                                <div class="card-hint">click for meaning</div>
+                            </div>
+                            <div class="card-face card-back">
+                                <div class="card-icons">🦇 🕸️</div>
+                                <div class="card-text" id="cardAnswer">...</div>
+                                <div class="card-hint">(Indonesian)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard-navigation">
+                    <button class="btn btn-nav" onclick="playSound(); previousCard()">
+                        ← Back
+                    </button>
+                    <button class="btn btn-nav" onclick="playSound(); navigateTo('menuPage')">
+                        🏠 Home
+                    </button>
+                    <button class="btn btn-nav" onclick="playSound(); nextCard()">
+                        Next →
+                    </button>
+                </div>
+                
+                <div class="card-counter" id="cardCounter">
+                    Card 1 of 10
+                </div>
+                
+                <button class="btn btn-quiz" onclick="playSound(); startQuiz()">
+                    🎯 Start Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- Page 6: Quiz -->
+        <section id="quizPage" class="page">
+            <div class="quiz-content">
+                <h2 class="page-title">🎯 Quiz Time! 🎯</h2>
+                <p class="page-subtitle">Test your knowledge! Swipe right if correct, left if wrong</p>
+                
+                <div class="quiz-card-container">
+                    <div class="quiz-card" id="quizCard">
+                        <div class="quiz-question" id="quizQuestion">
+                            Is "Walk" the English word for "Jalan"?
+                        </div>
+                        <div class="quiz-verb" id="quizVerb">WALK</div>
+                        <div class="swipe-instructions">
+                            <span class="swipe-left"></span>
+                            <span class="swipe-right"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-score">
+                    Question <span id="quizNumber">1</span> of 5
+                </div>
+                
+                <div class="quiz-buttons">
+                    <button class="btn btn-wrong" onclick="playSound(); answerQuiz(false)">
+                        ❌ Wrong
+                    </button>
+                    <button class="btn btn-correct" onclick="playSound(); answerQuiz(true)">
+                        ✅ Correct
+                    </button>
+                </div>
+                
+                <button class="btn btn-back" onclick="playSound(); navigateTo('flashcardPage')">
+                    ← Back to Flashcard
+                </button>
+            </div>
+        </section>
+
+        <!-- Page 7: Congratulations -->
+        <section id="congratsPage" class="page">
+            <div class="congrats-content">
+                <div class="congrats-animation">🎃 🎊 👻 🎉 🦇</div>
+                <h1 class="congrats-title">Congratulations! 🎃</h1>
+                <p class="congrats-text">
+                    You have successfully completed all flashcards and finished the quiz!
+                </p>
+                <div class="score-display">
+                    <h2>Your Score:</h2>
+                    <div class="final-score" id="finalScore">5 / 5</div>
+                    <p class="score-message" id="scoreMessage">Perfect! You're a verb master! 👻</p>
+                </div>
+                
+                <button class="btn btn-primary btn-large" onclick="playSound(); navigateTo('homePage')">
+                    🏠 Back to Home
+                </button>
+            </div>
+        </section>
+
+        <!-- Page 8: Settings -->
+        <section id="settingPage" class="page">
+            <div class="setting-content">
+                <h2 class="page-title">⚙️ Settings ⚙️</h2>
+                
+                <div class="setting-group">
+                    <h3>Font Size:</h3>
+                    <div class="setting-options">
+                        <button class="btn btn-setting" onclick="playSound(); setFontSize('small')">
+                            Small
+                        </button>
+                        <button class="btn btn-setting active" onclick="playSound(); setFontSize('medium')">
+                            Medium
+                        </button>
+                        <button class="btn btn-setting" onclick="playSound(); setFontSize('big')">
+                            Big
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Background Music:</h3>
+                    <label class="switch">
+                        <input type="checkbox" id="bgMusicToggle" onchange="toggleBackgroundMusic()">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="bgMusicStatus">Off</span>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Sound Effects (Button):</h3>
+                    <label class="switch">
+                        <input type="checkbox" id="sfxToggle" checked onchange="toggleSoundEffects()">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="sfxStatus">On</span>
+                </div>
+                
+                <button class="btn btn-back" onclick="playSound(); navigateTo('homePage')">
+                    ← Back to Home
+                </button>
+            </div>
+        </section>
+        
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-halloween-mystery-110.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="buttonSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
